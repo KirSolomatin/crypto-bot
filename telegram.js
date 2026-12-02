@@ -11,6 +11,7 @@ const { getGramPrice, checkGramPrice } = require('./crypto/gram');
 const { getGoldPrice, checkGoldPrice } = require('./metal/gold');
 const { getSilverPrice, checkSilverPrice } = require('./metal/silver');
 const { loadUsers, saveUser, deleteAddCoin } = require('./users');
+const { loadCoinsFile, updateCoinPrice, getCoinPrice } = require('./price.js');
 
 async function startBot() {
     bot.setMyCommands([
@@ -134,7 +135,10 @@ async function startBot() {
                 break;
             //btc current price
             case 'get_btc_current_price':
-                let currentBitcoinPrice = await getBitcoinPrice();
+                //It retrieves prices from a price file that is updated every 30 seconds, 
+                //which helps reduce the number of user requests to third-party APIs
+                let currentBitcoinPrice = getCoinPrice('Bitcoin');
+                if (currentBitcoinPrice === null) currentBitcoinPrice = await getBitcoinPrice();
 
                 bot.sendMessage(chatId, `Current Bitcoin price: ${currentBitcoinPrice}$`);
                 break;
