@@ -2,6 +2,7 @@ const axios = require('axios');
 let lastGramPrice = null;
 
 const { loadUsers, deleteUser } = require('../users');
+const { loadCoinsFile, updateCoinPrice, getCoinPrice } = require('../price.js');
 
 //function that get a current gram price, uses binance api
 async function getGramPrice() {
@@ -13,6 +14,7 @@ async function getGramPrice() {
 async function checkGramPrice(bot) {
     let users = loadUsers(); //request a list of users for send a price
     const currentGramPrice = await getGramPrice(); //get current price
+    updateCoinPrice('Gram', currentGramPrice);
     const diff = ((currentGramPrice - lastGramPrice) / lastGramPrice) * 100; //calculates the difference as a percentage
 
     //When the bot is launched for the first time, it should not send “changed Infinity%” 

@@ -2,6 +2,7 @@ const axios = require('axios');
 let lastGoldPrice = null;
 
 const { loadUsers, deleteUser } = require('../users');
+const { loadCoinsFile, updateCoinPrice, getCoinPrice } = require('../price.js');
 
 //function that get a current price, uses binance api
 async function getGoldPrice() {
@@ -13,6 +14,7 @@ async function getGoldPrice() {
 async function checkGoldPrice(bot) {
     let users = loadUsers(); //request a list of users for send a price
     const currentGoldPrice = await getGoldPrice(); //get current price
+    updateCoinPrice('Gold', currentGoldPrice);
     const diff = ((currentGoldPrice - lastGoldPrice) / lastGoldPrice) * 100; //calculates the difference as a percentage
 
     //When the bot is launched for the first time, it should not send “changed Infinity%” 

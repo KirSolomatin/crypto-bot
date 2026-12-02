@@ -2,6 +2,7 @@ const axios = require('axios');
 let lastEthereumPrice = null;
 
 const { loadUsers, deleteUser } = require('../users');
+const { loadCoinsFile, updateCoinPrice, getCoinPrice } = require('../price.js');
 
 //function that get a current eth price, uses binance api
 async function getEthereumPrice() {
@@ -13,6 +14,7 @@ async function getEthereumPrice() {
 async function checkEthereumPrice(bot) {
     let users = loadUsers(); //request a list of users for send a price
     const currentEthereumPrice = await getEthereumPrice(); //get current price
+    updateCoinPrice('Ethereum', currentEthereumPrice);
     const diff = ((currentEthereumPrice - lastEthereumPrice) / lastEthereumPrice) * 100; //calculates the difference as a percentage
 
     //When the bot is launched for the first time, it should not send “changed Infinity%” 

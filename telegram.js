@@ -167,7 +167,8 @@ async function startBot() {
             }
             //eth current price
             case 'get_eth_current_price':
-                let currentEthereumPrice = await getEthereumPrice();
+                let currentEthereumPrice = getCoinPrice('Ethereum');
+                if (currentEthereumPrice === null) currentEthereumPrice = await getEthereumPrice();
 
                 bot.sendMessage(chatId, `Current Ethereum price: ${currentEthereumPrice}$`);
                 break;
@@ -196,7 +197,8 @@ async function startBot() {
             }
             //gram current price
             case 'get_gram_current_price':
-                let currentGramPrice = await getGramPrice();
+                let currentGramPrice = getCoinPrice('Gram');
+                if (currentGramPrice === null) currentGramPrice = await getGramPrice();
 
                 bot.sendMessage(chatId, `Current Gram price: ${currentGramPrice}$`);
                 break;
@@ -225,7 +227,8 @@ async function startBot() {
             }
             //gold current price
             case 'get_gold_current_price':
-                let currentGoldPrice = await getGoldPrice();
+                let currentGoldPrice = getCoinPrice('Gold');
+                if (currentGoldPrice === null) currentGoldPrice = await getGoldPrice();
 
                 bot.sendMessage(chatId, `Current Gold price: ${currentGoldPrice}$`);
                 break;
@@ -255,7 +258,8 @@ async function startBot() {
             }
             //silver current price
             case 'get_silver_current_price':
-                let currentSilverPrice = await getSilverPrice();
+                let currentSilverPrice = getCoinPrice('Silver');
+                if (currentSilverPrice === null) currentSilverPrice = await getSilverPrice();
 
                 bot.sendMessage(chatId, `Current Silver price: ${currentSilverPrice}$`);
                 break;

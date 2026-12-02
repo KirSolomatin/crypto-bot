@@ -2,6 +2,7 @@ const axios = require('axios');
 let lastSilverPrice = null;
 
 const { loadUsers, deleteUser } = require('../users');
+const { loadCoinsFile, updateCoinPrice, getCoinPrice } = require('../price.js');
 
 //function that get a current price, uses xaus api
 async function getSilverPrice() {
@@ -13,6 +14,7 @@ async function getSilverPrice() {
 async function checkSilverPrice(bot) {
     let users = loadUsers(); //request a list of users for send a price
     const currentSilverPrice = await getSilverPrice(); //get current price
+    updateCoinPrice('Silver', currentSilverPrice);
     const diff = ((currentSilverPrice - lastSilverPrice) / lastSilverPrice) * 100; //calculates the difference as a percentage
 
     //When the bot is launched for the first time, it should not send “changed Infinity%” 
